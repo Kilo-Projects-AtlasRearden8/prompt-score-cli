@@ -12,16 +12,18 @@ published by Asdale Dynamics, LLC.
 - idea.md - STEP 0 product decision (VERDICT: BUILD)
 - pyproject.toml - package metadata + `prompt-score` console script
 - prompt_score_cli/__init__.py - package marker
+- prompt_score_cli/__main__.py - enables `python -m prompt_score_cli`
+- prompt_score_cli/cli.py - argparse CLI (score/save/list/export)
 - prompt_score_cli/scoring.py - clarity scoring logic (offline heuristics)
 - prompt_score_cli/storage.py - local JSON save/list
 - prompt_score_cli/export.py - CSV export
-- prompt_score_cli/cli.py - argparse CLI (score/save/list/export)
 - tests/test_scoring.py - scoring logic tests
 - tests/test_storage.py - storage tests
 - tests/test_export.py - CSV export tests
 - README.md - usage + scoring explanation, credits Asdale Dynamics, LLC
 - LICENSE - MIT, Copyright (c) 2026 Asdale Dynamics, LLC
 - STATUS.md - this file
+- .gitignore - excludes caches and local data dir
 
 ## How to run
 
@@ -36,7 +38,7 @@ prompt-score export --out prompts.csv
 Or without installing:
 
 ```bash
-PYTHONPATH=. python3 -m prompt_score_cli.cli score "<prompt>"
+PYTHONPATH=. python3 -m prompt_score_cli score "<prompt>"
 ```
 
 Set `PROMPT_SCORE_DATA` to use a custom storage file instead of the default
@@ -45,8 +47,10 @@ Set `PROMPT_SCORE_DATA` to use a custom storage file instead of the default
 ## Verification results
 
 - `python3 -m pytest`: 11 passed (scoring, storage, export).
-- CLI smoke test via `python -m prompt_score_cli.cli` and the `prompt-score`
-  console script: score, save, list, export all run correctly offline.
+- CLI smoke test via `python -m prompt_score_cli` and `python -m
+  prompt_score_cli.cli`: score, save, list, export all run correctly offline.
+- `prompt-score` console script installable via `pip install .` (venv tested;
+  PEP 668 blocks user-site install on this system, expected behavior).
 - Output CSV contains all expected columns and rows.
 
 ## Known gaps
