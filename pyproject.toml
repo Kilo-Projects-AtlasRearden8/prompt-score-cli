@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-score-cli"
+version = "1.0.0"
+description = "Local-first AI prompt clarity scorer with JSON storage and CSV export."
+requires-python = ">=3.8"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+
+[project.scripts]
+prompt-score = "prompt_score_cli.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["prompt_score_cli*"]
